@@ -1,0 +1,486 @@
+/* theme.css - Styles pour le thème clair/sombre */
+
+/* Variables de couleur RGB pour les usages avec rgba */
+:root {
+    --accent-color-rgb: 26, 95, 180;
+}
+
+.dark-theme {
+    --accent-color-rgb: 59, 130, 246;
+}
+
+/* Variables de couleur pour le thème clair (par défaut) */
+:root {
+    --text-color: #333;
+    --text-color-secondary: #555;
+    --background-color: #f8f9fa;
+    --card-background: white;
+    --header-bg: #1a5fb4;
+    --header-text: white;
+    --border-color: #e0e0e0;
+    --shadow-color: rgba(0, 0, 0, 0.08);
+    --accent-color: #1a5fb4;
+    --accent-hover: #0d4ea2;
+    --button-bg: #f0f0f0;
+    --button-text: #333;
+    --button-hover: #e0e0e0;
+    --success-bg: #e6f7e6;
+    --success-color: #2e7d32;
+    --success-border: #c8e6c9;
+    --error-bg: #fdecea;
+    --error-color: #c62828;
+    --error-border: #ffcdd2;
+    --input-bg: white;
+    --input-border: #d0d0d0;
+    --table-header-bg: #f8f9fa;
+    --hover-bg: #f0f4f8;
+}
+
+/* Variables de couleur pour le thème sombre */
+.dark-theme {
+    --text-color: #e0e0e0;
+    --text-color-secondary: #b0b0b0;
+    --background-color: #121212;
+    --card-background: #1e1e1e;
+    --header-bg: #0a2952;
+    --header-text: #ffffff;
+    --border-color: #333333;
+    --shadow-color: rgba(0, 0, 0, 0.3);
+    --accent-color: #3b82f6;
+    --accent-hover: #2563eb;
+    --button-bg: #333333;
+    --button-text: #e0e0e0;
+    --button-hover: #444444;
+    --success-bg: #132e13;
+    --success-color: #4caf50;
+    --success-border: #1b5e20;
+    --error-bg: #321313;
+    --error-color: #ef5350;
+    --error-border: #c62828;
+    --input-bg: #2a2a2a;
+    --input-border: #444444;
+    --table-header-bg: #222222;
+    --hover-bg: #252525;
+}
+
+/* Application des variables de couleur aux éléments */
+body {
+    color: var(--text-color);
+    background-color: var(--background-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.app {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.app-header {
+    background-color: var(--header-bg);
+    color: var(--header-text);
+    box-shadow: 0 2px 8px var(--shadow-color);
+    transition: background-color 0.3s ease;
+}
+
+.app-header h1 {
+    color: var(--header-text);
+}
+
+.app-header button {
+    color: var(--header-text);
+}
+
+.app-header button:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.app-header li.active button {
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Thème pour la page d'accueil */
+.home-screen {
+    background-color: var(--card-background);
+    box-shadow: 0 4px 20px var(--shadow-color);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.home-screen h2 {
+    color: var(--accent-color);
+}
+
+.home-screen p {
+    color: var(--text-color-secondary);
+}
+
+.home-screen button {
+    background-color: var(--accent-color);
+    color: white;
+    box-shadow: 0 2px 5px var(--shadow-color);
+}
+
+.home-screen button:hover {
+    background-color: var(--accent-hover);
+    box-shadow: 0 4px 8px var(--shadow-color);
+}
+
+/* Thème pour l'écran de sélection */
+.select-screen {
+    background-color: var(--card-background);
+    box-shadow: 0 4px 20px var(--shadow-color);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tense-selector h2,
+.verb-selector h2 {
+    color: var(--accent-color);
+    border-bottom-color: var(--border-color);
+}
+
+.tense-mode h3,
+.verb-selector h3 {
+    color: var(--text-color);
+}
+
+.tense-checkbox,
+.verb-checkbox {
+    background-color: var(--input-bg);
+    border-color: var(--input-border);
+    color: var(--text-color);
+}
+
+.tense-checkbox:hover,
+.verb-checkbox:hover {
+    background-color: var(--hover-bg);
+}
+
+.verb-search {
+    background-color: var(--input-bg);
+    border-color: var(--input-border);
+    color: var(--text-color);
+}
+
+.verb-search:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 2px rgba(var(--accent-color-rgb), 0.1);
+}
+
+.filter-buttons button,
+.selection-buttons button {
+    background-color: var(--button-bg);
+    color: var(--button-text);
+    border-color: var(--input-border);
+}
+
+.filter-buttons button:hover,
+.selection-buttons button:hover {
+    background-color: var(--button-hover);
+}
+
+.filter-buttons button.active {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+.verb-name {
+    color: var(--accent-color);
+}
+
+.verb-translation {
+    color: var(--text-color-secondary);
+}
+
+.action-buttons button:first-child {
+    background-color: var(--button-bg);
+    color: var(--button-text);
+}
+
+.action-buttons button:first-child:hover {
+    background-color: var(--button-hover);
+}
+
+.action-buttons button:last-child {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+.action-buttons button:last-child:hover {
+    background-color: var(--accent-hover);
+}
+
+/* Thème pour l'écran d'exercice */
+.question-card {
+    background-color: var(--card-background);
+    box-shadow: 0 4px 20px var(--shadow-color);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.question-card h2 {
+    color: var(--accent-color);
+}
+
+.verb-info {
+    background-color: var(--input-bg);
+}
+
+.verb-info strong {
+    color: var(--text-color-secondary);
+}
+
+.answer-input input {
+    background-color: var(--input-bg);
+    border-color: var(--input-border);
+    color: var(--text-color);
+}
+
+.answer-input input:focus {
+    border-color: var(--accent-color);
+}
+
+.answer-input button {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+.answer-input button:hover {
+    background-color: var(--accent-hover);
+}
+
+.feedback.correct {
+    background-color: var(--success-bg);
+    color: var(--success-color);
+    border-color: var(--success-border);
+}
+
+.feedback.incorrect {
+    background-color: var(--error-bg);
+    color: var(--error-color);
+    border-color: var(--error-border);
+}
+
+.explanation {
+    background-color: var(--input-bg);
+    border-left-color: var(--accent-color);
+}
+
+.explanation h3 {
+    color: var(--accent-color);
+}
+
+/* Thème pour le suivi des progrès */
+.progress-tracker {
+    background-color: var(--card-background);
+    box-shadow: 0 4px 20px var(--shadow-color);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.progress-tracker h2 {
+    color: var(--accent-color);
+}
+
+.stat-box {
+    background-color: var(--input-bg);
+    box-shadow: 0 2px 10px var(--shadow-color);
+}
+
+.stat-box h3 {
+    color: var(--text-color-secondary);
+}
+
+.stat-value {
+    color: var(--accent-color);
+}
+
+.stat-label {
+    color: var(--text-color-secondary);
+}
+
+.difficult-section h3 {
+    color: var(--text-color);
+    border-bottom-color: var(--border-color);
+}
+
+.stats-table th {
+    background-color: var(--table-header-bg);
+    color: var(--text-color-secondary);
+}
+
+.stats-table td {
+    border-bottom-color: var(--border-color);
+    color: var(--text-color);
+}
+
+.no-data {
+    color: var(--text-color-secondary);
+    background-color: var(--input-bg);
+}
+
+.back-button {
+    background-color: var(--button-bg);
+    color: var(--button-text);
+}
+
+.back-button:hover {
+    background-color: var(--button-hover);
+}
+
+/* Styles pour le bouton de thème */
+.theme-toggle {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: background-color 0.2s ease;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.theme-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Styles spécifiques pour les fonctionnalités avancées */
+.advanced-features {
+    background-color: var(--card-background);
+    transition: background-color 0.3s ease;
+}
+
+.feature-card {
+    background-color: var(--card-background);
+    box-shadow: 0 4px 20px var(--shadow-color);
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    background-color: var(--hover-bg);
+    box-shadow: 0 12px 30px var(--shadow-color);
+}
+
+.feature-card h3 {
+    color: var(--accent-color);
+}
+
+.feature-card p {
+    color: var(--text-color-secondary);
+}
+
+.revision-mode,
+.flashcards-mode,
+.smart-suggestions {
+    background-color: var(--card-background);
+    box-shadow: 0 4px 20px var(--shadow-color);
+}
+
+.revision-section {
+    background-color: var(--input-bg);
+}
+
+.revision-item {
+    background-color: var(--card-background);
+    border-color: var(--border-color);
+}
+
+.revision-item:hover {
+    background-color: var(--hover-bg);
+}
+
+.flashcard {
+    background-color: var(--card-background);
+    box-shadow: 0 4px 15px var(--shadow-color);
+}
+
+.card-back {
+    background-color: var(--input-bg);
+}
+
+.suggestion-card {
+    background-color: var(--input-bg);
+    border-color: transparent;
+}
+
+.suggestion-card:hover {
+    background-color: var(--hover-bg);
+}
+
+.suggestion-card.selected {
+    border-color: var(--accent-color);
+    background-color: rgba(var(--accent-color-rgb), 0.1);
+}
+
+.selected-suggestion-details {
+    background-color: var(--card-background);
+    border-color: var(--border-color);
+}
+
+.verb-item {
+    background-color: rgba(var(--accent-color-rgb), 0.1);
+    color: var(--accent-color);
+    border-color: rgba(var(--accent-color-rgb), 0.3);
+}
+
+.tense-item {
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    border-color: var(--border-color);
+}
+
+.exercise-options {
+    background-color: var(--input-bg);
+}
+
+.range-slider {
+    background-color: var(--border-color);
+}
+
+.range-slider::-webkit-slider-thumb {
+    background-color: var(--accent-color);
+}
+
+.range-slider::-moz-range-thumb {
+    background-color: var(--accent-color);
+}
+
+/* Styles spécifiques pour des éléments supplémentaires */
+main {
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+.progress-tabs button {
+    background-color: var(--button-bg);
+    color: var(--button-text);
+}
+
+.progress-tabs button.active {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+.question-count-container {
+    background-color: var(--input-bg);
+    border-color: var(--border-color);
+}
+
+.question-count-container h3 {
+    color: var(--text-color);
+}
+
+.slider-value {
+    color: var(--accent-color);
+}
+
+/* Debug info - Supprimez en production */
+.theme-debug {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    color: var(--text-color);
+    z-index: 9999;
+}
